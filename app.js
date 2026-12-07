@@ -778,18 +778,23 @@ async function trackAdImpression(adId) {
  * Forces Global systems to wait for the Supabase Client.
  */
 function runCoreStartup() {
+    const isBookDiscoveryPage = document.body.dataset.page === "books";
     if (!window.supabaseClient) {
         window.addEventListener('supabaseReady', () => {
             syncGlobalSessionUI();
-            initAdvertisements();
-            initRealtimeSubscriptions();
+            if (!isBookDiscoveryPage) {
+                initAdvertisements();
+                initRealtimeSubscriptions();
+            }
         }, { once: true });
         return;
     }
     // If already exists, run immediately
     syncGlobalSessionUI();
-    initAdvertisements();
-    initRealtimeSubscriptions();
+    if (!isBookDiscoveryPage) {
+        initAdvertisements();
+        initRealtimeSubscriptions();
+    }
 }
 
 // Intercept existing DOMContentLoaded logic to use our wrapper

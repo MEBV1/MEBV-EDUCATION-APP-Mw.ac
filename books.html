@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books - Malawi Education Books and Vacancies</title>
+  <title>Book Discovery with Msofi AI - Malawi Education</title>
+  <meta name="description" content="Find textbooks, past examination papers and study resources with Msofi AI.">
   <link rel="icon" type="image/png" href="LOGO.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
   <link rel="stylesheet" href="style.css">
-  <script src="maintenance.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body data-page="books">
   <header class="main-header">
     <div class="container header-container">
       <a href="index.html" class="brand-link">
         <img src="LOGO.png" alt="Malawi Education Books and Vacancies" class="brand-logo">
         <span class="sr-only">Malawi Education Books and Vacancies</span>
-        <span style="font-size: 1.1rem; line-height: 1.2;">Malawi Education</span>
+        <span class="brand-title-text" style="font-size: 1.1rem; line-height: 1.2;">Malawi Education</span>
       </a>
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
@@ -43,74 +43,117 @@
     </div>
   </header>
 
-  <main class="container">
-    <div class="ad-banner-top"></div>
-
-    <section class="books-hero" style="margin-top: 2rem;">
-      <h1 style="font-size: 2.25rem; font-weight: 800; margin-bottom: 1rem;">Find Curriculum Books, Past Papers and Guides</h1>
-      <p style="font-size: 1rem; color: var(--text-secondary); max-width: 760px; margin: 0 auto 2rem;">
-        Browse our searchable Malawi education library with book details, student reviews, ratings, and reliable Google Drive downloads.
-      </p>
-      <div class="search-filter-section">
-        <div class="search-input-wrapper">
-          <span class="search-input-icon">🔍</span>
-          <input type="search" id="book-search" class="form-control" placeholder="Search books by title, author or topic">
+  <main class="container book-discovery">
+    <section class="discovery-hero" aria-labelledby="discovery-title">
+      <div class="discovery-hero-copy">
+        <a class="msofi-brand" href="https://geniusmw-com.pages.dev/pages/msofi-ai" target="_blank" rel="noopener noreferrer" aria-label="Msofi AI opens in a new tab">
+          <span class="msofi-brand-mark" aria-hidden="true">M</span>
+          <span>MSOFI <strong>AI</strong></span>
+        </a>
+        <p class="discovery-eyebrow">YOUR LEARNING RESOURCE GUIDE</p>
+        <h1 id="discovery-title">The right resource.<br><span>One smart question away.</span></h1>
+        <p class="discovery-intro">
+          Tell Msofi AI what you are studying and it can help you discover books, past papers and learning materials relevant to your goals.
+        </p>
+        <a class="btn discovery-primary-cta" href="https://geniusmw-com.pages.dev/pages/msofi-ai" target="_blank" rel="noopener noreferrer">
+          FIND BOOKS WITH MSOFI AI
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="discovery-cta-note">Opens Msofi AI in a new tab</p>
+      </div>
+      <div class="discovery-hero-art" aria-hidden="true">
+        <div class="discovery-orbit discovery-orbit--one"></div>
+        <div class="discovery-orbit discovery-orbit--two"></div>
+        <div class="discovery-glow"></div>
+        <div class="discovery-book">
+          <div class="discovery-book-spine"></div>
+          <div class="discovery-book-symbol">M</div>
+          <div class="discovery-book-lines"><span></span><span></span><span></span></div>
         </div>
-        <div class="filter-select">
-          <select id="book-category" class="form-control">
-            <option value="all">All Categories</option>
-            <option value="MSCE">MSCE Books</option>
-            <option value="JCE">JCE Books</option>
-            <option value="Primary">Primary Books</option>
-            <option value="Nursing">Nursing & Professional</option>
-            <option value="Past Papers">Past Papers</option>
-          </select>
-        </div>
+        <div class="discovery-spark discovery-spark--one">✦</div>
+        <div class="discovery-spark discovery-spark--two">✧</div>
+        <div class="discovery-art-label">Learn without limits</div>
       </div>
     </section>
 
-    <section class="book-catalog-section book-catalog-section--featured">
-      <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem;">Featured Books</h2>
-      <div id="featured-books" class="grid-layout book-catalog-grid"></div>
+    <section class="discovery-categories" aria-labelledby="categories-title">
+      <div class="discovery-section-heading">
+        <p class="discovery-eyebrow">A WORLD OF LEARNING, IN ONE PLACE</p>
+        <h2 id="categories-title">What are you looking for?</h2>
+        <p>Ask Msofi AI to help locate resources across school, study and professional learning.</p>
+      </div>
+      <div class="discovery-category-grid">
+        <article class="discovery-category">
+          <span class="discovery-category-number">01</span>
+          <h3>MSCE textbooks</h3>
+          <p>Explore subject textbooks and study guides for MSCE learners.</p>
+        </article>
+        <article class="discovery-category">
+          <span class="discovery-category-number">02</span>
+          <h3>JCE textbooks</h3>
+          <p>Find learning and revision materials for JCE subjects.</p>
+        </article>
+        <article class="discovery-category">
+          <span class="discovery-category-number">03</span>
+          <h3>Primary school</h3>
+          <p>Ask for Malawi Primary School books and classroom resources.</p>
+        </article>
+        <article class="discovery-category">
+          <span class="discovery-category-number">04</span>
+          <h3>Nursing textbooks</h3>
+          <p>Search for nursing study materials and professional references.</p>
+        </article>
+        <article class="discovery-category">
+          <span class="discovery-category-number">05</span>
+          <h3>Past examination papers</h3>
+          <p>Look for past papers to support focused exam preparation.</p>
+        </article>
+        <article class="discovery-category">
+          <span class="discovery-category-number">06</span>
+          <h3>Novels &amp; more</h3>
+          <p>Discover novels and other educational resources.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="book-catalog-section">
-      <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem;">All Books</h2>
-      <div id="books-list" class="grid-layout book-catalog-grid"></div>
-      <button id="load-more-books" class="btn btn-outline" type="button" style="display: none; margin: 1.5rem auto 0;">Load More Books</button>
+    <section class="discovery-prompts" aria-labelledby="prompts-title">
+      <div class="discovery-prompts-heading">
+        <div>
+          <p class="discovery-eyebrow">START WITH A QUESTION</p>
+          <h2 id="prompts-title">Ideas to try with Msofi</h2>
+          <p>Be specific about your subject, level or learning goal for more relevant suggestions.</p>
+        </div>
+        <span class="discovery-ai-badge"><span aria-hidden="true">✦</span> AI-POWERED DISCOVERY</span>
+      </div>
+      <ul class="discovery-prompt-list">
+        <li><span aria-hidden="true">↗</span> Find MSCE Mathematics textbooks.</li>
+        <li><span aria-hidden="true">↗</span> Recommend JCE Biology revision books.</li>
+        <li><span aria-hidden="true">↗</span> Find Malawi Primary School textbooks.</li>
+        <li><span aria-hidden="true">↗</span> Search for MSCE past examination papers.</li>
+        <li><span aria-hidden="true">↗</span> Find nursing study materials.</li>
+      </ul>
     </section>
 
-    <!-- Floating Advertisements -->
-    <div id="floating-ads-container"></div>
+    <aside class="discovery-source-note" aria-labelledby="source-note-title">
+      <div class="discovery-source-icon" aria-hidden="true">i</div>
+      <div>
+        <h2 id="source-note-title">Recommendations, with source links when available</h2>
+        <p>
+          Msofi AI may share relevant recommendations and source or download links when available; general suggestions are not confirmation that a title is available. Verify that a provided link opens the actual resource before treating it as a verified download. Where supported, open the original source, such as Google Drive, directly, and check usage permissions before downloading.
+        </p>
+      </div>
+    </aside>
+
+    <section class="discovery-bottom-cta" aria-label="Start book discovery with Msofi AI">
+      <div>
+        <p class="discovery-eyebrow">READY TO FIND YOUR NEXT RESOURCE?</p>
+        <h2>Start your search with Msofi AI.</h2>
+      </div>
+      <a class="btn discovery-secondary-cta" href="https://geniusmw-com.pages.dev/pages/msofi-ai" target="_blank" rel="noopener noreferrer">
+        FIND BOOKS WITH MSOFI AI <span aria-hidden="true">↗</span>
+      </a>
+    </section>
   </main>
-
-  <div id="book-modal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-box">
-      <button class="modal-close-btn" type="button" onclick="closeBookModal()">&times;</button>
-      <div class="modal-header">
-        <h2 class="modal-title" id="book-modal-title"></h2>
-        <p id="book-modal-meta" class="book-card-meta"></p>
-      </div>
-      <div class="modal-body" id="book-modal-body"></div>
-      <div class="modal-footer" style="flex-direction: column; align-items: stretch; gap: 1rem;">
-        <a id="book-download-link" href="#" class="btn btn-primary btn-block">Download Book</a>
-        <div id="review-form-wrapper" style="padding-top: 1rem; border-top: 1px solid var(--border-color);">
-          <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem;">Leave a Review</h3>
-          <form id="book-review-form">
-            <div class="form-group">
-              <label class="form-label">Your Rating</label>
-              <div id="rating-stars" class="star-rating" style="cursor: pointer;"></div>
-            </div>
-            <div class="form-group">
-              <label for="review-comment" class="form-label">Comment</label>
-              <textarea id="review-comment" class="form-control" placeholder="Share what worked for you..." rows="4"></textarea>
-            </div>
-            <button type="submit" class="btn btn-secondary">Submit Review</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <footer class="main-footer">
     <div class="container footer-grid">
@@ -120,13 +163,13 @@
           <span style="font-weight: 800; font-size: 1.1rem;">Malawi Education</span>
         </div>
         <p style="font-size: 0.9rem; color: var(--text-secondary);">
-          Explore books, download curriculum resources, and compare ratings from students across Malawi.
+          Helping learners discover educational resources with Msofi AI.
         </p>
       </div>
       <div class="footer-col">
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="books.html" class="footer-link">Book Library</a></li>
+          <li><a href="books.html" class="footer-link">Book Discovery</a></li>
           <li><a href="videos.html" class="footer-link">Video Lessons</a></li>
           <li><a href="python.html" class="footer-link">Python Academy</a></li>
           <li><a href="vacancies.html" class="footer-link">Vacancies</a></li>
@@ -157,612 +200,5 @@
   <script src="app.js"></script>
   <script src="push-ui.js"></script>
   <script src="auth.js"></script>
-  <script src="books.js"></script>
-  <script>
-    const bookRatingOptions = [1, 2, 3, 4, 5];
-    let selectedRating = 5;
-    let currentBookId = null;
-    const bookPageSize = 50;
-    let loadedCatalogBooks = [];
-    let catalogPageOffset = 0;
-    let catalogLoadGeneration = 0;
-    let catalogPageLoading = false;
-    let bookCatalogPollCursor = new Date(Date.now() - 2000).toISOString();
-    let bookCatalogRefreshTimer = null;
-    let bookCatalogLastCheck = Date.now();
-    let bookCatalogPollInFlight = false;
-    let bookCatalogLoadInFlight = false;
-    let bookCatalogLoadPending = false;
-    const bookCatalogSelect = "id,title,author,description,category,cover_url,downloads_count,average_rating,featured,is_active,created_at,updated_at";
-
-    window.loadBooks = async function() {
-      if (bookCatalogLoadInFlight) {
-        bookCatalogLoadPending = true;
-        return;
-      }
-      bookCatalogLoadInFlight = true;
-      const generation = ++catalogLoadGeneration;
-      catalogPageOffset = 0;
-      loadedCatalogBooks = [];
-      document.getElementById("load-more-books").style.display = "none";
-      window.showLoading("Loading books...");
-      try {
-        const searchTerm = document.getElementById("book-search").value;
-        const category = document.getElementById("book-category").value;
-        const books = await window.fetchBooks(searchTerm, category, 0, bookPageSize);
-        if (generation !== catalogLoadGeneration) return;
-        loadedCatalogBooks = books;
-        catalogPageOffset = books.length;
-        window.renderBooksList(books);
-        document.getElementById("load-more-books").style.display = books.length === bookPageSize ? "flex" : "none";
-      } finally {
-        if (generation === catalogLoadGeneration) window.hideLoading();
-        bookCatalogLoadInFlight = false;
-        if (bookCatalogLoadPending) {
-          bookCatalogLoadPending = false;
-          window.loadBooks();
-        }
-      }
-    }
-
-    async function loadMoreBooks() {
-      if (catalogPageLoading) return;
-      catalogPageLoading = true;
-      const generation = catalogLoadGeneration;
-      const button = document.getElementById("load-more-books");
-      button.disabled = true;
-      try {
-        const searchTerm = document.getElementById("book-search").value;
-        const category = document.getElementById("book-category").value;
-        const books = await window.fetchBooks(searchTerm, category, catalogPageOffset, bookPageSize);
-        if (generation !== catalogLoadGeneration) return;
-        const existingIds = new Set(loadedCatalogBooks.map(book => book.id));
-        const newBooks = books.filter(book => !existingIds.has(book.id));
-        loadedCatalogBooks.push(...newBooks);
-        catalogPageOffset += books.length;
-        window.renderBooksList(newBooks, true);
-        button.style.display = books.length === bookPageSize ? "flex" : "none";
-      } finally {
-        catalogPageLoading = false;
-        button.disabled = false;
-      }
-    }
-
-    window.loadFeaturedBooks = async function() {
-      try {
-        const { data, error } = await window.supabaseClient
-          .from("books")
-          .select(bookCatalogSelect)
-          .eq("is_active", true)
-          .eq("featured", true)
-          .order("created_at", { ascending: false })
-          .limit(4);
-
-        if (error) throw error;
-        renderFeaturedBooks(data || []);
-      } catch (err) {
-        console.warn("Unable to load featured books:", err);
-      }
-    }
-
-    function bookMatchesCurrentCatalog(book) {
-      if (!book || book.is_active !== true) return false;
-      const category = document.getElementById("book-category").value;
-      if (category !== "all" && book.category !== category) return false;
-      const searchTerm = document.getElementById("book-search").value.trim().toLowerCase();
-      if (!searchTerm) return true;
-      return [book.title, book.author, book.description]
-        .some(value => String(value || "").toLowerCase().includes(searchTerm));
-    }
-
-    window.applyBookRealtimeChange = function(eventType, newBook, oldBook) {
-      const book = eventType === "DELETE" ? oldBook : (newBook || oldBook);
-      if (!book?.id) return false;
-      const currentIndex = loadedCatalogBooks.findIndex(item => item.id === book.id);
-      const currentBook = currentIndex >= 0 ? loadedCatalogBooks[currentIndex] : null;
-      const relevantFields = ["title", "author", "description", "category", "cover_url", "featured", "is_active", "average_rating", "created_at"];
-      const contentChanged = eventType !== "UPDATE" || !currentBook ||
-        relevantFields.some(field => currentBook[field] !== newBook?.[field]);
-      if (!contentChanged && eventType === "UPDATE") {
-        if (currentBook && currentBook.downloads_count !== newBook.downloads_count) {
-          document.querySelectorAll(`#book-downloads-${CSS.escape(book.id)}, [data-download-count-for="${CSS.escape(book.id)}"]`)
-            .forEach(element => {
-              element.textContent = element.classList.contains("mebv-counts")
-                ? `${newBook.downloads_count || 0} DLs`
-                : String(newBook.downloads_count || 0);
-            });
-          currentBook.downloads_count = newBook.downloads_count;
-        }
-        return false;
-      }
-
-      if (currentIndex >= 0) loadedCatalogBooks.splice(currentIndex, 1);
-      const matchesCatalog = eventType !== "DELETE" && bookMatchesCurrentCatalog(newBook);
-      if (matchesCatalog) {
-        loadedCatalogBooks.push(newBook);
-        loadedCatalogBooks.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-        if (currentIndex < 0 && eventType !== "DELETE") catalogPageOffset += 1;
-      } else if (currentIndex >= 0) {
-        catalogPageOffset = Math.max(0, catalogPageOffset - 1);
-      }
-      if (currentIndex >= 0 || matchesCatalog) {
-        window.syncBookCatalogCards(loadedCatalogBooks);
-        const moreButton = document.getElementById("load-more-books");
-        moreButton.style.display = catalogPageOffset >= bookPageSize ? "flex" : "none";
-      }
-      return contentChanged;
-    };
-
-    async function pollBookCatalogChanges() {
-      if (bookCatalogPollInFlight || document.visibilityState !== "visible" || !window.supabaseClient) return;
-      const since = new Date(Date.parse(bookCatalogPollCursor) - 2000).toISOString();
-      bookCatalogPollInFlight = true;
-      try {
-        const updates = new Map();
-        const loadPages = async (buildQuery) => {
-          let lastUpdatedAt = null;
-          let lastId = null;
-          while (true) {
-            let query = buildQuery()
-              .order("updated_at", { ascending: true })
-              .order("id", { ascending: true });
-            if (lastUpdatedAt && lastId) {
-              query = query.or(
-                `updated_at.gt.${lastUpdatedAt},and(updated_at.eq.${lastUpdatedAt},id.gt.${lastId})`
-              );
-            }
-            const { data, error } = await query.range(0, bookPageSize - 1);
-            if (error) throw error;
-            (data || []).forEach(book => updates.set(book.id, book));
-            if (!data || data.length < bookPageSize) break;
-            const lastBook = data[data.length - 1];
-            lastUpdatedAt = lastBook.updated_at;
-            lastId = lastBook.id;
-          }
-        };
-
-        await loadPages(() => window.supabaseClient
-          .from("books")
-          .select(bookCatalogSelect)
-          .eq("is_active", true)
-          .gt("updated_at", since));
-
-        const loadedIds = loadedCatalogBooks.map(book => book.id);
-        for (let offset = 0; offset < loadedIds.length; offset += bookPageSize) {
-          const ids = loadedIds.slice(offset, offset + bookPageSize);
-          await loadPages(() => window.supabaseClient
-            .from("books")
-            .select(bookCatalogSelect)
-            .eq("is_active", false)
-            .in("id", ids)
-            .gt("updated_at", since));
-        }
-
-        updates.forEach(book => window.applyBookRealtimeChange("UPDATE", book, null));
-        const latestUpdate = Array.from(updates.values())
-          .reduce((latest, book) => Date.parse(book.updated_at) > Date.parse(latest)
-            ? book.updated_at
-            : latest, bookCatalogPollCursor);
-        bookCatalogPollCursor = latestUpdate;
-      } catch (error) {
-        console.warn("Could not check for book catalog updates:", error);
-      } finally {
-        bookCatalogPollInFlight = false;
-        bookCatalogLastCheck = Date.now();
-      }
-    }
-
-    function stopBookCatalogPolling() {
-      if (bookCatalogRefreshTimer !== null) {
-        clearTimeout(bookCatalogRefreshTimer);
-        bookCatalogRefreshTimer = null;
-      }
-    }
-
-    function syncBookCatalogPolling() {
-      if (document.visibilityState !== "visible" || window.bookRealtimeConnected === true) {
-        stopBookCatalogPolling();
-        return;
-      }
-      if (bookCatalogRefreshTimer !== null) return;
-      const delay = Math.max(0, 180000 - (Date.now() - bookCatalogLastCheck));
-      bookCatalogRefreshTimer = setTimeout(() => {
-        bookCatalogRefreshTimer = null;
-        pollBookCatalogChanges().finally(syncBookCatalogPolling);
-      }, delay);
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const searchInput = document.getElementById("book-search");
-      const categorySelect = document.getElementById("book-category");
-      const reviewForm = document.getElementById("book-review-form");
-      const loadMoreButton = document.getElementById("load-more-books");
-
-      searchInput.addEventListener("input", debounce(window.loadBooks, 350));
-      categorySelect.addEventListener("change", window.loadBooks);
-      loadMoreButton.addEventListener("click", loadMoreBooks);
-      reviewForm.addEventListener("submit", handleReviewSubmit);
-
-      renderRatingStars();
-      await window.loadBooks();
-      window.loadFeaturedBooks();
-      syncBookCatalogPolling();
-      document.addEventListener("visibilitychange", syncBookCatalogPolling);
-      window.addEventListener("mebv:book-realtime-status", syncBookCatalogPolling);
-      const bookId = new URLSearchParams(window.location.search).get("id");
-      if (bookId) await openBookDetails(bookId);
-    });
-
-    function renderFeaturedBooks(books) {
-      const featuredWrap = document.getElementById("featured-books");
-      featuredWrap.innerHTML = "";
-      if (!books || books.length === 0) {
-        featuredWrap.innerHTML = `<p style=\"color: var(--text-muted);\">No featured books are available right now. Please check back shortly.</p>`;
-        return;
-      }
-      books.forEach(book => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-img-wrapper">
-            ${window.renderBookCoverPreview(book, book.title + " cover")}
-          </div>
-          <div class="card-content">
-            <p class="card-badge">Featured</p>
-            <h3 class="card-title">${escapeHtml(book.title)}</h3>
-            <p class="card-description">${escapeHtml(book.author || 'Unknown author')}</p>
-            <div class="card-footer">
-              <span style="font-size: 0.95rem; color: var(--text-muted);"><span id="book-downloads-${book.id}">${book.downloads_count || 0}</span> downloads</span>
-              <a class="btn btn-outline btn-sm" href="#" onclick="openBookDetails('${book.id}')">View Details</a>
-            </div>
-          </div>
-        `;
-        featuredWrap.appendChild(card);
-      });
-    }
-
-    function renderBooksList(books) {
-      const booksList = document.getElementById("books-list");
-      booksList.innerHTML = "";
-      if (!books || books.length === 0) {
-        booksList.innerHTML = `<p style=\"color: var(--text-muted); font-size: 0.95rem;\">No books match your search. Try another keyword or category.</p>`;
-        return;
-      }
-
-      books.forEach(book => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-img-wrapper">
-            ${window.renderBookCoverPreview(book, book.title + " cover")}
-          </div>
-          <div class="card-content">
-            <p class="book-card-meta">${escapeHtml(book.category || 'General')} &bull; ${escapeHtml(book.author || 'Unknown')}</p>
-            <h3 class="card-title">${escapeHtml(book.title)}</h3>
-            <p class="card-description">${escapeHtml(book.description || 'No description available.')}</p>
-            <div class="card-footer">
-              <span style="font-size: 0.95rem; color: var(--text-muted);"><span id="book-downloads-${book.id}">${book.downloads_count || 0}</span> downloads</span>
-              <a class="btn btn-outline btn-sm" href="#" onclick="openBookDetails('${book.id}')">Details</a>
-            </div>
-          </div>
-        `;
-        booksList.appendChild(card);
-      });
-    }
-
-    async function openBookDetails(bookId) {
-      if (!bookId) return;
-      window.showLoading("Loading book details...");
-      try {
-        const book = await window.fetchBookDetails(bookId);
-        if (!book) {
-          window.showError("Unable to load book details.");
-          return;
-        }
-
-        currentBookId = book.id;
-        document.getElementById("book-modal-title").textContent = book.title;
-        document.getElementById("book-modal-meta").textContent = `${book.category || 'General'} • ${book.author || 'Unknown author'}`;
-        const downloadLink = document.getElementById("book-download-link");
-        downloadLink.onclick = (event) => {
-          event.preventDefault();
-          window.downloadBookFile(book.id);
-        };
-
-        const body = document.getElementById("book-modal-body");
-        body.innerHTML = `
-          <div style="display: grid; gap: 1.25rem;">
-            <div style="display: flex; flex-wrap: wrap; gap: 1.25rem;">
-              ${window.renderBookCoverPreview(book, book.title, "modal")}
-              <div style="flex: 1; min-width: 190px;">
-                <p style="margin-bottom: 0.5rem; color: var(--text-secondary);">${escapeHtml(book.description || 'Book details are not available.')}</p>
-                <div class="book-card-meta">
-                  <span>${book.pages ? `${book.pages} pages` : 'Page count unknown'}</span>
-                  <span>${book.publisher ? escapeHtml(book.publisher) : 'Publisher unknown'}</span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-                <span style="font-weight: 700;">Average Rating:</span>
-                <span class="star-rating">${renderStars(book.average_rating || 0)}</span>
-              </div>
-              <div id="book-reviews-area"></div>
-            </div>
-          </div>
-        `;
-
-        renderBookReviews(book.book_reviews || []);
-        document.getElementById("book-modal").classList.add("active");
-      } finally {
-        window.hideLoading();
-      }
-    }
-
-    function renderBookReviews(reviews) {
-      const reviewsArea = document.getElementById("book-reviews-area");
-      if (!reviews || reviews.length === 0) {
-        reviewsArea.innerHTML = `<p style="color: var(--text-muted);">No reviews yet. Be the first to leave feedback.</p>`;
-        return;
-      }
-
-      const sorted = reviews.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-      reviewsArea.innerHTML = sorted.map(review => `
-        <div style="margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
-          <div style="display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
-            <strong>${escapeHtml(review.profiles?.full_name || 'Anonymous')}</strong>
-            <span class="star-rating">${renderStars(review.rating)}</span>
-          </div>
-          <p style="color: var(--text-secondary); font-size: 0.95rem;">${escapeHtml(review.comment || 'No comment provided.')}</p>
-        </div>
-      `).join("");
-    }
-
-    function renderRatingStars() {
-      const starContainer = document.getElementById("rating-stars");
-      starContainer.innerHTML = "";
-      bookRatingOptions.forEach(value => {
-        const star = document.createElement("button");
-        star.type = "button";
-        star.className = "btn btn-text";
-        star.style.padding = "0";
-        star.style.fontSize = "1.3rem";
-        star.style.color = value <= selectedRating ? "var(--color-gold)" : "var(--text-muted)";
-        star.textContent = "★";
-        star.title = `${value} star${value === 1 ? '' : 's'}`;
-        star.addEventListener("click", () => {
-          selectedRating = value;
-          renderRatingStars();
-        });
-        starContainer.appendChild(star);
-      });
-    }
-
-    async function handleReviewSubmit(event) {
-      event.preventDefault();
-      if (!currentBookId) return;
-
-      const comment = document.getElementById("review-comment").value.trim();
-      if (!comment) {
-        window.showError("Please write a short review before submitting.");
-        return;
-      }
-
-      const review = await window.submitReview(currentBookId, selectedRating, comment);
-      if (review) {
-        document.getElementById("review-comment").value = "";
-        selectedRating = 5;
-        renderRatingStars();
-        const book = await window.fetchBookDetails(currentBookId);
-        renderBookReviews(book.book_reviews || []);
-      }
-    }
-
-    function closeBookModal() {
-      const modal = document.getElementById("book-modal");
-      modal.classList.remove("active");
-    }
-
-    function renderStars(value) {
-      const rounded = Math.round(value);
-      return Array.from({ length: 5 }).map((_, index) => index < rounded ? '★' : '☆').join('');
-    }
-
-    function escapeHtml(value) {
-      return String(value || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function debounce(fn, delay) {
-      let timer;
-      return (...args) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => fn.apply(this, args), delay);
-      };
-    }
-  </script>
 </body>
 </html>
-<script>
-/** 
- * OVERRIDE: Global Re-definitions.
- * Browsers will prioritize these function definitions over the ones declared 
- * earlier in the page, ensuring every book card is automatically improved.
- */
-
-window.renderFeaturedBooks = function(books) {
-    const featuredWrap = document.getElementById("featured-books");
-    if (!featuredWrap) return;
-    featuredWrap.innerHTML = "";
-    
-    if (!books || books.length === 0) {
-        featuredWrap.innerHTML = `<p style="color: var(--text-muted);">Library collection syncing...</p>`;
-        return;
-    }
-
-    books.forEach(book => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        card.innerHTML = `
-          <div class="card-img-wrapper">
-          ${window.renderBookCoverPreview(book, book.title + " cover", "featured")}
-            <p class="card-badge">Featured</p>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title">${escapeHtml(book.title)}</h3>
-            <p class="card-description" style="margin-bottom:1rem; -webkit-line-clamp: 2;">${escapeHtml(book.author || 'Educational resource')}</p>
-            
-            <div class="mebv-meta-row">
-                <span class="mebv-stars">${renderDynamicStars(book.average_rating)}</span>
-                <span class="mebv-counts">${book.downloads_count || 0} Downloads</span>
-            </div>
-
-            <div class="mebv-card-footer">
-              <button class="btn btn-outline btn-sm" onclick="openBookDetails('${book.id}')">📖 Details</button>
-              <button class="btn btn-primary btn-sm" onclick="executeQuickDownload(event, '${book.id}')">⬇ Download</button>
-            </div>
-          </div>
-        `;
-        featuredWrap.appendChild(card);
-    });
-};
-
-function updateBookCatalogCard(card, book, prioritizeImage = false) {
-    card.dataset.coverUrl = book.cover_url || "";
-    card.querySelector(".book-card-meta").textContent = `${book.category || "Books"} • ${book.author || "Admin"}`;
-    card.querySelector(".card-title").textContent = book.title || "";
-    card.querySelector(".mebv-stars").textContent = renderDynamicStars(book.average_rating);
-    const downloads = card.querySelector(".mebv-counts");
-    downloads.textContent = `${book.downloads_count || 0} DLs`;
-    downloads.dataset.downloadCountFor = book.id;
-
-    const image = card.querySelector(".book-cover-image");
-    if (image) {
-      image.loading = prioritizeImage ? "eager" : "lazy";
-      image.fetchPriority = prioritizeImage ? "high" : "auto";
-    }
-
-    const coverUrl = book.cover_url || "";
-    if (card.dataset.renderedCoverUrl !== coverUrl) {
-      const imageWrapper = card.querySelector(".card-img-wrapper");
-      imageWrapper.innerHTML = window.renderBookCoverPreview(
-        book,
-        `${book.title || "Book"} cover`,
-        prioritizeImage ? "first-visible" : "card"
-      );
-      card.dataset.renderedCoverUrl = coverUrl;
-    }
-}
-
-function createBookCatalogCard(book, prioritizeImage = false) {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.dataset.bookId = book.id;
-    card.dataset.coverUrl = book.cover_url || "";
-    card.dataset.renderedCoverUrl = book.cover_url || "";
-    card.innerHTML = `
-      <div class="card-img-wrapper">
-        ${window.renderBookCoverPreview(book, `${book.title || "Book"} cover`, prioritizeImage ? "first-visible" : "card")}
-      </div>
-      <div class="card-content">
-        <p class="book-card-meta">${escapeHtml(book.category || 'Books')} &bull; ${escapeHtml(book.author || 'Admin')}</p>
-        <h3 class="card-title">${escapeHtml(book.title)}</h3>
-        <div class="mebv-meta-row">
-          <span class="mebv-stars">${renderDynamicStars(book.average_rating)}</span>
-          <span class="mebv-counts" data-download-count-for="${book.id}">${book.downloads_count || 0} DLs</span>
-        </div>
-        <div class="mebv-card-footer">
-          <button class="btn btn-outline btn-sm" onclick="openBookDetails('${book.id}')">📖 Details</button>
-          <button class="btn btn-primary btn-sm" onclick="executeQuickDownload(event, '${book.id}')">⬇ Download</button>
-        </div>
-      </div>
-    `;
-    updateBookCatalogCard(card, book, prioritizeImage);
-    return card;
-}
-
-window.renderBooksList = function(books, append = false) {
-    const booksList = document.getElementById("books-list");
-    if (!booksList) return;
-    if (!append) booksList.innerHTML = "";
-    
-    if (!books || books.length === 0) {
-        if (append) return;
-        booksList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.95rem;">No materials matching that criteria.</p>`;
-        return;
-    }
-
-    books.forEach((book, index) => booksList.appendChild(createBookCatalogCard(book, !append && index < 5)));
-};
-
-window.syncBookCatalogCards = function(books) {
-    const booksList = document.getElementById("books-list");
-    if (!booksList) return;
-
-    const existingCards = new Map(
-      Array.from(booksList.querySelectorAll("[data-book-id]"))
-        .map(card => [card.dataset.bookId, card])
-    );
-    const fragment = document.createDocumentFragment();
-    books.forEach((book, index) => {
-      const existing = existingCards.get(book.id);
-      const card = existing || createBookCatalogCard(book, index < 5);
-      updateBookCatalogCard(card, book, index < 5);
-      fragment.appendChild(card);
-    });
-    booksList.replaceChildren(fragment);
-    if (books.length === 0) {
-      booksList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.95rem;">No materials matching that criteria.</p>`;
-    }
-};
-</script>
-<script>
-/** 
- * UI OVERRIDE: Link the "Downloads" text to the Atomic Updater
- * Modifies the template used by renderFeaturedBooks and renderBooksList.
- */
-(function overrideRendersForDownloads() {
-    const originalFeatured = window.renderFeaturedBooks;
-    const originalList = window.renderBooksList;
-
-    const attachCounterAttribute = (htmlString, bookId) => {
-        // Wraps the count in a span with a detectable data attribute
-        return htmlString.replace(
-            /class="mebv-counts">(\d+)\sDownloads/g, 
-            `class="mebv-counts" data-download-count-for="${bookId}">$1 Downloads`
-        ).replace(
-            /id="book-downloads-(.*?)"/g,
-            `id="book-downloads-$1" data-download-count-for="$1"`
-        );
-    };
-
-    if (typeof originalFeatured === 'function') {
-        window.renderFeaturedBooks = function(books) {
-            originalFeatured(books);
-            // Reinforce specific data IDs onto dynamically created elements
-            document.querySelectorAll('#featured-books .card').forEach((card, index) => {
-                const book = books[index];
-                if(book) {
-                   const countEl = card.querySelector('.mebv-counts');
-                   if(countEl) countEl.setAttribute('data-download-count-for', book.id);
-                }
-            });
-        };
-    }
-
-    if (typeof originalList === 'function') {
-        window.renderBooksList = function(books, append = false) {
-            originalList(books, append);
-            document.querySelectorAll('#books-list .card').forEach((card, index) => {
-                const countEl = card.querySelector('.mebv-counts');
-                if(card.dataset.bookId && countEl) countEl.setAttribute('data-download-count-for', card.dataset.bookId);
-            });
-        };
-    }
-})();
-</script>
